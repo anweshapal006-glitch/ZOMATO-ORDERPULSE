@@ -26,9 +26,15 @@ def l2_normalize(vectors: npt.NDArray[np.float32]) -> npt.NDArray[np.float32]:
 class PolicyEmbedder:
     """SentenceTransformer wrapper using ``paraphrase-multilingual-MiniLM-L12-v2`` on CPU."""
 
-    def __init__(self, model_name: str = DEFAULT_EMBEDDING_MODEL, device: str = "cpu") -> None:
+    def __init__(
+        self,
+        model_name: str = DEFAULT_EMBEDDING_MODEL,
+        device: str = "cpu",
+        local_files_only: bool = True,
+    ) -> None:
         self.model_name = model_name
         self.device = device
+        self.local_files_only = local_files_only
         self._model: Any = None
         self._query_cache: dict[str, npt.NDArray[np.float32]] = {}
 
@@ -36,7 +42,11 @@ class PolicyEmbedder:
         if self._model is None:
             from sentence_transformers import SentenceTransformer
 
-            self._model = SentenceTransformer(self.model_name, device=self.device)
+            self._model = SentenceTransformer(
+                self.model_name,
+                device=self.device,
+                local_files_only=self.local_files_only,
+            )
         return self._model
 
     def encode(self, texts: list[str]) -> npt.NDArray[np.float32]:

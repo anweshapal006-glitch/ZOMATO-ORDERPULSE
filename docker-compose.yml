@@ -1,0 +1,15 @@
+services:
+  orderpulse-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    environment:
+      - DEV_MOCK_MODE=true
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./data/policies:/app/data/policies:ro
+    restart: unless-stopped

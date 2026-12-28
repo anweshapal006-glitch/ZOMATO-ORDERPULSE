@@ -1,6 +1,7 @@
 """Application configuration using pydantic-settings."""
 
 from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -37,6 +38,13 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = 60
     api_host: str = "0.0.0.0"
     api_port: int = 8000
+    audit_api_key: str = "dev-audit-key"
+    cors_origins: list[str] = ["http://localhost:3000", "http://localhost:8501"]
+
+    # Development Mock Mode
+    dev_mock_mode: bool = True
+    dev_mock_non_gold_cap_inr: float = 150.0
+    dev_mock_gold_cap_inr: float = 250.0
 
 
 settings = Settings()
